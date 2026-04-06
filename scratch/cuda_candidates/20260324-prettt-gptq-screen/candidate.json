@@ -1,0 +1,7 @@
+{
+  "candidate_dir": "scratch/cuda_candidates/20260324-prettt-gptq-screen",
+  "recommended_confirm_command": "python tools/mlx_autoresearch.py --target cuda --script scratch/cuda_candidates/20260324-prettt-gptq-screen/train_gpt.py --preset recordish_local --set MAX_WALLCLOCK_SECONDS=600 --set ITERATIONS=999999 --set EVAL_STRIDE=64",
+  "recommended_screen_command": "python tools/mlx_autoresearch.py --target cuda --script scratch/cuda_candidates/20260324-prettt-gptq-screen/train_gpt.py --preset recordish_local --set MAX_WALLCLOCK_SECONDS=300 --set ITERATIONS=999999 --set EVAL_STRIDE=64",
+  "source_dir": "records/track_10min_16mb/2026-03-22_11L_EMA_GPTQ-lite_warmdown3500_QAT015_1.1233",
+  "source_record": "2026-03-22_11L_EMA_GPTQ-lite_warmdown3500_QAT015_1.1233"
+}

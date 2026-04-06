@@ -1,0 +1,66 @@
+{
+  "candidate_script": "train_gpt.py",
+  "preset": "recordish_local",
+  "target": "cuda",
+  "experiments": [
+    {
+      "name": "baseline_300s",
+      "notes": "pre-TTT baseline screen on strong GPTQ-lite base",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64"
+      }
+    },
+    {
+      "name": "bigram_1536_300s",
+      "notes": "shrink bigram table toward top TTT winner setting",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "BIGRAM_VOCAB_SIZE": "1536"
+      }
+    },
+    {
+      "name": "bigram_3072_300s",
+      "notes": "test larger bigram capacity on pre-TTT base",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "BIGRAM_VOCAB_SIZE": "3072"
+      }
+    },
+    {
+      "name": "warmdown_4000_300s",
+      "notes": "longer warmdown than public 3500 baseline",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "WARMDOWN_ITERS": "4000"
+      }
+    },
+    {
+      "name": "late_qat_020_300s",
+      "notes": "slightly later fake-quant threshold than 0.15 base",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "LATE_QAT_THRESHOLD": "0.20"
+      }
+    },
+    {
+      "name": "clip_025_300s",
+      "notes": "slightly tighter grad clip than 0.3 base",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "GRAD_CLIP_NORM": "0.25"
+      }
+    }
+  ]
+}

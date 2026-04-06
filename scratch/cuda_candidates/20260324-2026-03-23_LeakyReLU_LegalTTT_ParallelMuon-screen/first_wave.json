@@ -1,0 +1,77 @@
+{
+  "candidate_script": "train_gpt.py",
+  "preset": "recordish_local",
+  "target": "cuda",
+  "experiments": [
+    {
+      "name": "ttt_baseline_300s",
+      "notes": "top public TTT stack, explicit legal TTT settings",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "TTT_ENABLED": "1",
+        "TTT_FREEZE_BLOCKS": "0",
+        "TTT_EPOCHS": "3",
+        "TTT_LR": "0.002",
+        "TTT_CHUNK_TOKENS": "32768"
+      }
+    },
+    {
+      "name": "ttt_chunk_16384_300s",
+      "notes": "smaller TTT chunk for faster adaptation turnover",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "TTT_ENABLED": "1",
+        "TTT_FREEZE_BLOCKS": "0",
+        "TTT_EPOCHS": "3",
+        "TTT_LR": "0.002",
+        "TTT_CHUNK_TOKENS": "16384"
+      }
+    },
+    {
+      "name": "ttt_lr_0015_300s",
+      "notes": "lower TTT LR for gentler online adaptation",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "TTT_ENABLED": "1",
+        "TTT_FREEZE_BLOCKS": "0",
+        "TTT_EPOCHS": "3",
+        "TTT_LR": "0.0015",
+        "TTT_CHUNK_TOKENS": "32768"
+      }
+    },
+    {
+      "name": "ttt_lr_0025_300s",
+      "notes": "higher TTT LR for more aggressive local adaptation",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "TTT_ENABLED": "1",
+        "TTT_FREEZE_BLOCKS": "0",
+        "TTT_EPOCHS": "3",
+        "TTT_LR": "0.0025",
+        "TTT_CHUNK_TOKENS": "32768"
+      }
+    },
+    {
+      "name": "ttt_freeze2_300s",
+      "notes": "compare all-block adaptation to partial freezing",
+      "set": {
+        "MAX_WALLCLOCK_SECONDS": "300",
+        "ITERATIONS": "999999",
+        "EVAL_STRIDE": "64",
+        "TTT_ENABLED": "1",
+        "TTT_FREEZE_BLOCKS": "2",
+        "TTT_EPOCHS": "3",
+        "TTT_LR": "0.002",
+        "TTT_CHUNK_TOKENS": "32768"
+      }
+    }
+  ]
+}
